@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="layout">
+        <section class="hero panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Spring Boot + Live API Showcase</p>
+                <h1>Student Registration Studio</h1>
+                <p class="hero-text">
+                    Register students, inspect the JSON request and response, and track DSA momentum
+                    with a leaderboard and topic distribution dashboard.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <button class="ghost-button" id="loadSampleButton" type="button">Load Sample Student</button>
+                <button class="primary-button" id="refreshButton" type="button">Refresh Live Data</button>
+            </div>
+        </section>
+
+        <section class="stat-grid">
+            <article class="stat-card panel">
+                <span class="stat-label">Registered Students</span>
+                <strong class="stat-value" id="studentCount">0</strong>
+            </article>
+            <article class="stat-card panel">
+                <span class="stat-label">Problems Solved</span>
+                <strong class="stat-value" id="problemCount">0</strong>
+            </article>
+            <article class="stat-card panel">
+                <span class="stat-label">Average Solved</span>
+                <strong class="stat-value" id="averageSolved">0.0</strong>
+            </article>
+            <article class="stat-card panel">
+                <span class="stat-label">Most Popular Topic</span>
+                <strong class="stat-value" id="topTopic">N/A</strong>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <div class="left-column">
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Create Record</p>
+                            <h2>Register a student</h2>
+                        </div>
+                        <span class="status-chip" id="statusChip">Ready</span>
+                    </div>
+
+                    <form id="studentForm" class="student-form">
+                        <label>
+                            <span>Name</span>
+                            <input type="text" name="name" placeholder="Aarav Mehta" required>
+                        </label>
+                        <label>
+                            <span>Email</span>
+                            <input type="email" name="email" placeholder="aarav@example.com" required>
+                        </label>
+                        <label>
+                            <span>Date of birth</span>
+                            <input type="date" name="dob" required>
+                        </label>
+                        <label>
+                            <span>Gender</span>
+                            <select name="gender" required>
+                                <option value="MALE">Male</option>
+                                <option value="FEMALE">Female</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Course</span>
+                            <input type="text" name="course" placeholder="B.Tech CSE" required>
+                        </label>
+                        <label>
+                            <span>Favorite DSA topic</span>
+                            <select name="favoriteDsaTopic">
+                                <option value="ARRAYS">Arrays</option>
+                                <option value="STRINGS">Strings</option>
+                                <option value="LINKED_LIST">Linked List</option>
+                                <option value="TREES">Trees</option>
+                                <option value="GRAPHS">Graphs</option>
+                                <option value="DYNAMIC_PROGRAMMING">Dynamic Programming</option>
+                            </select>
+                        </label>
+                        <label class="full-width">
+                            <span>Problems solved</span>
+                            <input type="number" name="problemsSolved" min="0" value="0" required>
+                        </label>
+                        <div class="form-actions full-width">
+                            <button class="primary-button" type="submit">Submit Registration</button>
+                            <button class="ghost-button" id="resetButton" type="button">Reset Form</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel api-console">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">API Trace</p>
+                            <h2>See the request and response</h2>
+                        </div>
+                    </div>
+                    <div class="console-grid">
+                        <div>
+                            <h3>Last request</h3>
+                            <pre id="requestPreview">Submit the form to see the payload.</pre>
+                        </div>
+                        <div>
+                            <h3>Last response</h3>
+                            <pre id="responsePreview">The latest API response will appear here.</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel endpoint-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Endpoints</p>
+                            <h2>What the UI is calling</h2>
+                        </div>
+                    </div>
+                    <div class="endpoint-list">
+                        <div class="endpoint-row"><span class="verb post">POST</span><code>/api/students</code></div>
+                        <div class="endpoint-row"><span class="verb get">GET</span><code>/api/students</code></div>
+                        <div class="endpoint-row"><span class="verb get">GET</span><code>/api/students/dsa-dashboard</code></div>
+                        <div class="endpoint-row"><span class="verb post">POST</span><code>/registerStudents</code> <small>legacy alias kept</small></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Live Records</p>
+                            <h2>Registered students</h2>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>DSA Topic</th>
+                                <th>Problems</th>
+                                <th>Email</th>
+                            </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">No students yet. Add one from the form.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">DSA Insights</p>
+                            <h2>Leaderboard + topic spread</h2>
+                        </div>
+                    </div>
+                    <div class="insight-grid">
+                        <div class="leaderboard-card">
+                            <h3>Top problem solvers</h3>
+                            <div id="leaderboardList" class="leaderboard-list">
+                                <p class="empty-state">Leaderboard will appear once students are registered.</p>
+                            </div>
+                        </div>
+                        <div class="topics-card">
+                            <h3>Topic distribution</h3>
+                            <div id="topicDistribution" class="topic-distribution">
+                                <p class="empty-state">Distribution will appear once data is available.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
